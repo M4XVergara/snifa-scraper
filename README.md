@@ -1,5 +1,7 @@
 # SNIFA Sancionatorios - TypeScript Scraper
 
+**Repositorio:** https://github.com/M4XVergara/snifa-scraper
+
 Este proyecto es un Web Scraper funcional construido en TypeScript para extraer metadata y documentos en formato PDF de la sección de **Procedimientos Sancionatorios** del Sistema Nacional de Información de Fiscalización Ambiental (SNIFA).
 
 Se diseñó siguiendo estrictamente la restricción de **no automatización de navegadores** (sin Puppeteer/Playwright), operando únicamente mediante peticiones HTTP optimizadas y parseo de estructuras HTML.
@@ -18,7 +20,7 @@ Se diseñó siguiendo estrictamente la restricción de **no automatización de n
 ## Instalación
 
 ```bash
-git clone https://github.com/tu-usuario/snifa-scraper.git
+git clone https://github.com/M4XVergara/snifa-scraper.git
 cd snifa-scraper
 npm install
 ```
