@@ -25,45 +25,6 @@ export interface FichaMetadata {
 }
 
 /**
- * Parsea el listado de resultados mapeando los data-labels exactos del HTML real de SNIFA
- */
-export function parsearListado(html: string): ExpedienteMetadata[] {
-const $ = cheerio.load(html);
-const expedientes: ExpedienteMetadata[] = [];
-
-  // Apuntamos a las filas del cuerpo de la tabla identificada: #myTable
-$('table#myTable tbody tr').each((_, element) => {
-    const row = $(element);
-
-    // Ignorar filas de control o vacías que genera DataTables
-    if (row.hasClass('dataTables_empty') || row.find('td').length < 4) {
-    return;
-    }
-
-    // Extracción limpia usando selectores semánticos basados en tus data-labels
-    const rol = row.find('td[data-label="Expediente"]').text().trim();
-    const nombre = row.find('td[data-label="Nombre o Razón Social"]').text().replace(/\s+/g, ' ').trim();
-    const region = row.find('td[data-label="Región"]').text().trim();
-    const estado = row.find('td[data-label="Estado"]').text().trim();
-    
-    // El enlace de la ficha está dentro de la celda de Detalle
-    const linkDetalle = row.find('td[data-label="Detalle"] a').attr('href') || '';
-
-    if (rol && linkDetalle) {
-    expedientes.push({
-        rol,
-        nombre,
-        region,
-        estado,
-        urlFicha: linkDetalle.startsWith('http') ? linkDetalle : `https://snifa.sma.gob.cl${linkDetalle}`
-    });
-    }
-});
-
-return expedientes;
-}
-
-/**
  * Parsea la ficha interna del expediente para extraer los PDFs adjuntos
  */
 export function parsearFicha(html: string): DocumentoExpediente[] {
